@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void {
+        Schema::create('orders', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('users_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('restaurant_id')->constrained()->cascadeOnDelete();
+            $table->string('status')->default('pending'); // pending, preparing, delivered, etc.
+            $table->string('payment_method')->default('cash');
+            $table->string('payment_status')->default('unpaid');
+            $table->decimal('total_amount', 8, 2)->default(0);
+            $table->string('delivery_address');
+            $table->string('phone');
+            $table->text('notes')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void {
+        Schema::dropIfExists('orders');
+    }
+};
